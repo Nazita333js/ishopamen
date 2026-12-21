@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Migueltec: catálogo Apple con precios en pesos colombianos y 30 % de descuento.">
+<title>Migueltec · Tecnología Apple en COP</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#162036; --muted:#515e70; --line:#dce2eb;
+  --paper:#f4f6fa; --blue:#1948d4; --navy:#101b38; --lime:#dafa85;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #5b83ff;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{width:min(1200px,calc(100% - 32px));margin-inline:auto}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:68px}
+.logo{text-decoration:none;font-size:1.42rem;font-weight:850;letter-spacing:-.06em}
+.logo span{color:var(--blue)}
+.btn,.chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid transparent;border-radius:12px;padding:8px 14px;font-weight:750;text-decoration:none;text-align:center}
+.btn{color:white;background:var(--blue)}
+.btn:hover{background:#1337a3}
+.ghost,.chip{color:var(--ink);background:white;border-color:var(--line)}
+.ghost:hover,.chip:hover{background:#e9eef9}
+.chip[aria-pressed="true"],.ghost[aria-pressed="true"]{background:#e7edff;border-color:#5975d9;color:#153ba6}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;margin:22px 0 34px;background:var(--navy);color:white;border-radius:28px;overflow:hidden}
+.hero-copy{padding:clamp(24px,5vw,64px)}
+.hero-art{margin:0;background:#142346;min-width:0;height:100%;display:grid;place-items:center}
+.hero-art img{display:block;width:100%;height:100%;min-height:220px;object-fit:contain}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;font-weight:800}
+.hero .kicker{color:var(--lime)}
+h1,h2,h3{margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(2.7rem,6vw,5.5rem);line-height:.98;margin:12px 0}
+h2{font-size:clamp(1.65rem,4vw,2.45rem)}
+.hero p:not(.kicker){color:#dce5fc;max-width:44ch;line-height:1.55}
+.lime{background:var(--lime);color:#17230a}
+.lime:hover{background:#ebffbb}
+#catalogo{scroll-margin-top:88px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,235px);gap:12px;margin:16px 0 12px}
+label{display:grid;gap:5px;font-size:.87rem;font-weight:700}
+input,select{width:100%;min-width:0;min-height:46px;background:white;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-radius:999px;font-size:.88rem}
+.bar,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar{margin:12px 0}
+.muted{color:var(--muted);font-size:.9rem;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;background:white;border:1px solid var(--line);border-radius:20px;min-width:0}
+.media{margin:0;display:grid;place-items:center;background:#edf0f6;aspect-ratio:16/10;overflow:hidden}
+.media img{display:block;width:100%;height:100%;object-fit:contain}
+.badge{color:#253700;background:var(--lime);border-radius:999px;padding:5px 9px;font-weight:850;font-size:.8rem}
+.card .badge{position:absolute;top:12px;left:12px}
+.fav{position:absolute;top:9px;right:9px;padding:4px;width:44px;font-size:1.25rem}
+.card-body{display:grid;gap:9px;padding:15px;flex:1;align-content:start}
+.card-body h3{font-size:1.12rem}
+.price{font-size:1.2rem;font-weight:850}
+del{color:var(--muted);font-size:.86rem}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 15px 15px;margin-top:auto}
+.actions .btn{padding-inline:6px;font-size:.87rem}
+.empty,.help{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}
+.help{margin-top:36px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{margin-top:14px}
+summary{cursor:pointer;font-weight:700}
+footer{padding:0 0 30px}
+dialog{width:min(580px,calc(100% - 24px));max-height:90dvh;padding:20px;border:0;border-radius:22px;color:var(--ink)}
+dialog::backdrop{background:#10182fbb}
+dialog header{position:static;border:0;margin-bottom:15px}
+dialog .media{border-radius:14px}
+.cart-line{padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{min-width:44px;padding:6px}
+.totals{margin:14px 0}
+.totals div{padding:5px 0}
+.total{border-top:1px solid var(--line);font-size:1.15rem}
+.full{width:100%}
+.toast{position:fixed;z-index:3;bottom:14px;right:14px;max-width:calc(100% - 28px);margin:0;background:var(--navy);color:white;border-radius:12px;pointer-events:none}
+.toast:not(:empty){padding:11px 15px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){.hero{grid-template-columns:1fr}.hero-art{height:190px}.hero-art img{min-height:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.filters,.grid{grid-template-columns:1fr}.hero-copy{padding:22px}.shell{width:calc(100% - 24px)}}
+</style>
+</head>
+<body id="inicio">
+<header>
+  <nav class="shell nav" aria-label="Navegación principal">
+    <a class="logo" href="#inicio">miguel<span>tec</span></a>
+    <button class="btn" type="button" id="openCart">Carrito <span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main class="shell">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="kicker">Todo el catálogo · Precios en COP</p>
+      <h1 id="heroTitle">Tu próximo Apple, al −30 %.</h1>
+      <p>Explora iPhone, Mac, iPad, Apple Watch y más. El descuento ya está aplicado a cada precio.</p>
+      <a class="btn lime" href="#catalogo">Explorar productos</a>
+    </div>
+    <figure class="hero-art">
+      <img id="heroImage" alt="iPhone 18 Pro" fetchpriority="high">
+      <span class="muted" hidden>Foto no disponible</span>
+    </figure>
+  </section>
+
+  <section id="catalogo" aria-labelledby="catalogTitle">
+    <h2 id="catalogTitle">Catálogo Apple</h2>
+    <div class="filters">
+      <label>Buscar producto
+        <input id="search" type="search" placeholder="Ej. AirPods o MacBook" autocomplete="off">
+      </label>
+      <label>Ordenar por
+        <select id="order">
+          <option value="featured">Destacados</option>
+          <option value="low">Menor precio</option>
+          <option value="high">Mayor precio</option>
+          <option value="name">Nombre: A a Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="categories" role="group" aria-label="Categorías"></div>
+    <div class="bar">
+      <p class="muted" id="resultCount" role="status"></p>
+      <button class="btn ghost" id="onlyFavorites" type="button" aria-pressed="false">♡ Solo favoritos</button>
+    </div>
+    <div class="grid" id="products"></div>
+    <div class="empty" id="empty" hidden>
+      <p>No hay productos que coincidan con tu búsqueda.</p>
+      <button class="btn ghost" id="reset" type="button">Limpiar filtros</button>
+    </div>
+    <noscript>Activa JavaScript para usar el catálogo y el carrito.</noscript>
+  </section>
+
+  <section class="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Antes de comprar</h2>
+    <details>
+      <summary>¿Cómo funciona el 30 %?</summary>
+      <p class="muted">El descuento se aplica automáticamente al precio de referencia de todos los productos.</p>
+    </details>
+    <details>
+      <summary>¿Se cobra o se envía algo?</summary>
+      <p class="muted">No. Esta tienda es una demostración con precios ilustrativos en COP. No procesa pagos, inventario ni envíos.</p>
+    </details>
+    <details>
+      <summary>¿Quién es responsable de Migueltec?</summary>
+      <p class="muted">CONSUELO SANCHEZ VITOVIZ · Cédula: 55175560</p>
+    </details>
+  </section>
+</main>
+
+<footer class="shell muted">
+  <strong>Migueltec</strong> · Tienda independiente, no afiliada a Apple.
+</footer>
+
+<dialog id="detail" aria-labelledby="detailTitle">
+  <header class="line">
+    <h2 id="detailTitle"></h2>
+    <form method="dialog"><button class="btn ghost">Cerrar</button></form>
+  </header>
+  <figure class="media">
+    <img id="detailImage" alt="">
+    <span class="muted" hidden>Foto no disponible</span>
+  </figure>
+  <p class="muted" id="detailCategory"></p>
+  <p><del id="detailBefore"></del> <span class="price" id="detailPrice"></span></p>
+  <p id="detailSavings"></p>
+  <button class="btn full" id="detailAdd" type="button">Añadir al carrito</button>
+  <p class="muted" id="detailMessage" role="status"></p>
+</dialog>
+
+<dialog id="cartDialog" aria-labelledby="cartTitle">
+  <header class="line">
+    <h2 id="cartTitle">Tu carrito</h2>
+    <form method="dialog"><button class="btn ghost" id="closeCart">Cerrar</button></form>
+  </header>
+  <div id="cartBody">
+    <div id="cartItems"></div>
+    <div class="totals">
+      <div class="line"><span>Precio de referencia</span><strong id="before"></strong></div>
+      <div class="line"><span>Tu ahorro</span><strong id="savings"></strong></div>
+      <div class="line total"><strong>Total simulado</strong><strong id="total"></strong></div>
+    </div>
+    <p class="muted">Pedido de prueba. No se solicita información personal ni se realiza ningún cobro.</p>
+    <button class="btn full" id="checkout" type="button">Simular pedido</button>
+  </div>
+  <div id="receipt" hidden>
+    <h3 tabindex="-1" id="receiptTitle">Pedido de prueba generado</h3>
+    <p id="receiptText"></p>
+    <p class="muted">No se envió ningún pedido ni se hizo un cobro.</p>
+    <form method="dialog"><button class="btn full">Seguir explorando</button></form>
+  </div>
+</dialog>
+
+<p class="toast" id="toast" role="status"></p>
+
+<template id="productCard">
+  <article class="card">
+    <figure class="media">
+      <img alt="" loading="lazy" decoding="async">
+      <span class="muted" hidden>Foto no disponible</span>
+    </figure>
+    <span class="badge">−30 %</span>
+    <button class="btn ghost fav" type="button" data-action="favorite"></button>
+    <div class="card-body">
+      <span class="kicker"></span>
+      <h3></h3>
+      <div><del></del><br><strong class="price"></strong></div>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" type="button" data-action="detail">Ver detalle</button>
+      <button class="btn" type="button" data-action="add">Añadir</button>
+    </div>
+  </article>
+</template>
+
+<script>
+"use strict";
+
+// [id, producto, categoría, precio de referencia en COP, ruta de imagen]
+// Una ruta que empieza por @ identifica una imagen del catálogo de Apple Store.
+const catalog = [
+  ["iph18p","iPhone 18 Pro","iPhone",6499900,"iphone-18-pro/e/images/meta/iphone-18-pro_overview__bl9no3txkonm_og.png"],
+  ["iph17","iPhone 17","iPhone",4499900,"iphone-17/k/images/meta/iphone-17_overview__cg0rlzmbhl7m_og.png"],
+  ["iphair","iPhone Air","iPhone",5299900,"iphone-air/k/images/meta/iphone-air_overview__dwhg6l117yqa_og.png"],
+  ["iph17e","iPhone 17e","iPhone",3299900,"@iphone-17e-finish-unselect-gallery-1-202603_GEO_US"],
+  ["iph16","iPhone 16","iPhone",3699900,"@iphone-16-finish-select-202409-6-1inch_GEO_US"],
+  ["mbair","MacBook Air","Mac",4699900,"macbook-air/z/images/meta/macbook_air_mx__ez5y0k5yy7au_og.png"],
+  ["mbpro","MacBook Pro","Mac",8299900,"macbook-pro/b/images/meta/mbp_splitter__c9bpyxdvy6eu_og.png"],
+  ["imac","iMac","Mac",6799900,"imac/y/images/meta/imac__kaqcgp2n4duu_og.png"],
+  ["mini","Mac mini","Mac",2999900,"mac-mini/ab/images/meta/mac-mini__dvce2jrm11w2_og.jpg"],
+  ["studio","Mac Studio","Mac",9999900,"mac-studio/o/images/meta/mac-studio_overview__eedzbosm1t26_og.png"],
+  ["ipadpro","iPad Pro","iPad",5299900,"ipad-pro/aw/images/meta/ipad-pro_overview__bu4cql27diaa_og.png"],
+  ["ipadair","iPad Air","iPad",3199900,"ipad-air/ah/images/meta/ipad-air_overview__bc2fd15uec0y_og.png"],
+  ["ipad","iPad","iPad",1999900,"ipad-11/d/images/meta/ipad-11_overview__brh97xhhd8b6_og.png"],
+  ["ipadmini","iPad mini","iPad",2699900,"ipad-mini/a/images/meta/ipad_mini__e7xl5m9es5ea_og.png"],
+  ["watch12","Apple Watch Series 12","Apple Watch",2299900,"apple-watch-series-12/b/images/meta/apple-watch-series-12__ep17epp8v16q_og.png"],
+  ["watchultra","Apple Watch Ultra 4","Apple Watch",4199900,"apple-watch-ultra-4/b/images/meta/apple-watch-ultra-4__bzmdvy2wwb2a_og.png"],
+  ["watchse","Apple Watch SE 3","Apple Watch",1299900,"apple-watch-se-3/d/images/meta/apple-watch-se-3__d0wwc67lzg02_og.png"],
+  ["pods5","AirPods 5","AirPods",799900,"airpods-5/b/images/meta/airpods-5__bwo9ith0md42_og.png"],
+  ["podspro","AirPods Pro","AirPods",1199900,"airpods-pro/t/images/meta/og__c0ceegchesom_overview.png"],
+  ["podsmax","AirPods Max","AirPods",2899900,"airpods-max/l/images/meta/airpods-max_overview__c2mz40a3bugm_og.png"],
+  ["tv","Apple TV 4K","TV y hogar",699900,"apple-tv-4k/ap/images/meta/apple-tv-4k__033vsvrb1ua6_og.png"],
+  ["homepod","HomePod","TV y hogar",1599900,"homepod/s/images/meta/og__f1gjn2qr476u_overview.png"],
+  ["homepodmini","HomePod mini","TV y hogar",529900,"homepod-mini/o/images/meta/homepod_mini__ev9e390azxyu_og.png"],
+  ["vision","Apple Vision Pro","Vision",16999900,"apple-vision-pro/l/images/meta/apple-vision-pro-us__f28gp8ey4vam_og.png"],
+  ["display","Studio Display","Pantallas",7999900,"studio-display/f/images/meta/studio-display_overview__cc7bvy04t7sm_og.png"],
+  ["displayxdr","Studio Display XDR","Pantallas",14999900,"studio-display-xdr/b/images/meta/studio_display_xdr__dvvwjvcv36uu_og.png"],
+  ["tag","AirTag","Accesorios",159900,"airtag/g/images/meta/og__ck3n0k1jl6j6.png"],
+  ["pencil","Apple Pencil Pro","Accesorios",649900,"apple-pencil/ah/images/meta/apple-pencil__e54ff7ft4f0i_og.png"],
+  ["mouse","Magic Mouse USB-C","Accesorios",399900,"@MXK53"],
+  ["trackpad","Magic Trackpad USB-C","Accesorios",649900,"@MXKA3"],
+  ["magsafe","Cargador MagSafe de 2 m","Accesorios",249900,"@MGDM4"]
+].map(([id,name,category,base,img]) => ({
+  id,name,category,base,price:Math.round(base * 70 / 100),
+  img:img.startsWith("@")
+    ? "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/" + img.slice(1) + "?wid=900&fmt=jpeg"
+    : "https://www.apple.com/v/" + img
+}));
+
+const $ = id => document.getElementById(id);
+const byId = new Map(catalog.map(p => [p.id,p]));
+const peso = new Intl.NumberFormat("es-CO", {
+  style:"currency",currency:"COP",currencyDisplay:"code",maximumFractionDigits:0
+});
+const money = n => peso.format(n);
+const normalize = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const KEY = "migueltec-cop-v2";
+const MAX = 99;
+let cart = new Map(), favorites = new Set(), category = "", favoriteOnly = false;
+let detailProduct, toastTimer;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  for (const p of catalog) {
+    const qty = saved?.cart?.[p.id];
+    if (Number.isInteger(qty) && qty > 0) cart.set(p.id,Math.min(qty,MAX));
+    if (Array.isArray(saved?.favorites) && saved.favorites.includes(p.id)) favorites.add(p.id);
+  }
+} catch { /* El sitio también funciona sin almacenamiento local. */ }
+
+function save() {
+  try {
+    localStorage.setItem(KEY,JSON.stringify({
+      cart:Object.fromEntries(cart), favorites:[...favorites]
+    }));
+  } catch { /* Los cambios se mantienen durante la sesión actual. */ }
+}
+
+function photo(img,p) {
+  const fallback = img.nextElementSibling;
+  img.hidden = false;
+  fallback.hidden = true;
+  img.alt = p.name;
+  img.onerror = () => { img.hidden = true; fallback.hidden = false; };
+  img.src = p.img;
+}
+
+function notify(message) {
+  clearTimeout(toastTimer);
+  $("toast").textContent = message;
+  toastTimer = setTimeout(() => { $("toast").textContent = ""; },2800);
+}
+
+function renderCategories() {
+  const box = $("categories");
+  box.replaceChildren();
+  for (const value of ["",...new Set(catalog.map(p => p.category))]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = value || "Todos";
+    button.dataset.category = value;
+    button.setAttribute("aria-pressed",String(value === category));
+    box.append(button);
+  }
+}
+
+function renderProducts() {
+  const query = normalize($("search").value.trim());
+  const items = catalog.filter(p =>
+    (!category || category === p.category) &&
+    (!favoriteOnly || favorites.has(p.id)) &&
+    normalize(`${p.name} ${p.category}`).includes(query)
+  );
+  switch ($("order").value) {
+    case "low": items.sort((a,b) => a.price - b.price); break;
+    case "high": items.sort((a,b) => b.price - a.price); break;
+    case "name": items.sort((a,b) => a.name.localeCompare(b.name,"es-CO")); break;
+  }
+
+  $("resultCount").textContent =
+    `${items.length} ${items.length === 1 ? "producto" : "productos"} · Precios ilustrativos`;
+  $("empty").hidden = Boolean(items.length);
+  $("onlyFavorites").setAttribute("aria-pressed",String(favoriteOnly));
+
+  const fragment = document.createDocumentFragment();
+  for (const p of items) {
+    const card = $("productCard").content.cloneNode(true);
+    card.querySelector("article").dataset.id = p.id;
+    photo(card.querySelector("img"),p);
+    card.querySelector("h3").textContent = p.name;
+    card.querySelector(".kicker").textContent = p.category;
+    card.querySelector("del").textContent = money(p.base);
+    card.querySelector(".price").textContent = money(p.price);
+    const favorite = card.querySelector(".fav");
+    const isFavorite = favorites.has(p.id);
+    favorite.textContent = isFavorite ? "♥" : "♡";
+    favorite.setAttribute("aria-label",`Favorito: ${p.name}`);
+    favorite.setAttribute("aria-pressed",String(isFavorite));
+    card.querySelector('[data-action="detail"]').setAttribute("aria-label",`Ver detalle de ${p.name}`);
+    card.querySelector('[data-action="add"]').setAttribute("aria-label",`Añadir ${p.name} al carrito`);
+    fragment.append(card);
+  }
+  $("products").replaceChildren(fragment);
+}
+
+function openDetail(p) {
+  detailProduct = p;
+  $("detailTitle").textContent = p.name;
+  $("detailCategory").textContent = p.category;
+  photo($("detailImage"),p);
+  $("detailBefore").textContent = money(p.base);
+  $("detailPrice").textContent = money(p.price);
+  $("detailSavings").textContent = `Ahorras ${money(p.base - p.price)} por unidad.`;
+  $("detailMessage").textContent = "";
+  $("detail").showModal();
+}
+
+function totals() {
+  let units = 0, base = 0, sale = 0;
+  for (const [id,qty] of cart) {
+    const p = byId.get(id);
+    units += qty;
+    base += p.base * qty;
+    sale += p.price * qty;
+  }
+  return {units,base,sale};
+}
+
+function updateCount() { $("cartCount").textContent = totals().units; }
+
+function add(p) {
+  const qty = cart.get(p.id) || 0;
+  if (qty === MAX) return `Ya tienes ${MAX} unidades de ${p.name}.`;
+  cart.set(p.id,qty + 1);
+  save();
+  updateCount();
+  return `${p.name}: ${qty + 1} en el carrito.`;
+}
+
+function renderCart(focusKey) {
+  const t = totals();
+  const box = $("cartItems");
+  box.replaceChildren();
+
+  if (!t.units) {
+    const empty = document.createElement("p");
+    empty.textContent = "Tu carrito está vacío.";
+    box.append(empty);
+  }
+
+  for (const [id,qty] of cart) {
+    const p = byId.get(id);
+    const line = document.createElement("div");
+    line.className = "line cart-line";
+    const info = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = p.name;
+    const subtotal = document.createElement("div");
+    subtotal.className = "muted";
+    subtotal.textContent = `${money(p.price)} / unidad · ${money(p.price * qty)}`;
+    info.append(name,subtotal);
+
+    const controls = document.createElement("div");
+    controls.className = "qty";
+
+    function quantityButton(text,label,delta) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn ghost";
+      b.id = `qty-${id}-${delta}`;
+      b.textContent = text;
+      b.disabled = delta > 0 && qty === MAX;
+      b.setAttribute("aria-label",`${label}: ${p.name}`);
+      b.onclick = () => {
+        const next = qty + delta;
+        if (next === 0) cart.delete(id);
+        else cart.set(id,next);
+        save();
+        updateCount();
+        renderCart(b.id);
+      };
+      return b;
+    }
+
+    const number = document.createElement("span");
+    number.textContent = qty;
+    controls.append(quantityButton("−","Quitar una unidad",-1),number,
+                    quantityButton("+","Añadir una unidad",1));
+    line.append(info,controls);
+    box.append(line);
+  }
+
+  $("before").textContent = money(t.base);
+  $("savings").textContent = money(t.base - t.sale);
+  $("total").textContent = money(t.sale);
+  $("checkout").disabled = !t.units;
+  if (focusKey) {
+    const current = $(focusKey);
+    (current && !current.disabled ? current :
+      box.querySelector("button:not(:disabled)") || $("closeCart")).focus();
+  }
+}
+
+$("categories").onclick = event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+  category = button.dataset.category;
+  for (const b of $("categories").children)
+    b.setAttribute("aria-pressed",String(b === button));
+  renderProducts();
+};
+
+$("search").oninput = renderProducts;
+$("order").onchange = renderProducts;
+$("onlyFavorites").onclick = () => {
+  favoriteOnly = !favoriteOnly;
+  renderProducts();
+};
+
+$("reset").onclick = () => {
+  category = "";
+  favoriteOnly = false;
+  $("search").value = "";
+  $("order").value = "featured";
+  renderCategories();
+  renderProducts();
+  $("search").focus();
+};
+
+$("products").onclick = event => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+  const p = byId.get(button.closest("article").dataset.id);
+  switch (button.dataset.action) {
+    case "detail": openDetail(p); break;
+    case "add": notify(add(p)); break;
+    case "favorite": {
+      const next = !favorites.has(p.id);
+      if (next) favorites.add(p.id); else favorites.delete(p.id);
+      save();
+      if (favoriteOnly && !next) {
+        renderProducts();
+        $("onlyFavorites").focus();
+      } else {
+        button.textContent = next ? "♥" : "♡";
+        button.setAttribute("aria-pressed",String(next));
+      }
+      notify(next ? "Guardado en favoritos." : "Quitado de favoritos.");
+      break;
+    }
+  }
+};
+
+$("detailAdd").onclick = () => {
+  if (detailProduct) $("detailMessage").textContent = add(detailProduct);
+};
+
+$("openCart").onclick = () => {
+  $("cartBody").hidden = false;
+  $("receipt").hidden = true;
+  renderCart();
+  $("cartDialog").showModal();
+};
+
+$("checkout").onclick = () => {
+  const t = totals();
+  if (!t.units) return;
+  $("receiptText").textContent =
+    `${t.units} ${t.units === 1 ? "unidad" : "unidades"} · Total: ${money(t.sale)} · Ahorro: ${money(t.base - t.sale)}`;
+  cart.clear();
+  save();
+  updateCount();
+  $("cartBody").hidden = true;
+  $("receipt").hidden = false;
+  $("receiptTitle").focus();
+};
+
+photo($("heroImage"),catalog[0]);
+renderCategories();
+renderProducts();
+updateCount();
+</script>
+</body>
+</html>
